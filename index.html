@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frederico Pizzaria</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Freddy Fazber Pizzaria</h1>
+        <nav>
+            <ul>
+                <li><a href="#menu">Cardápio</a></li>
+                <li><a href="#about">Informações sobre</a></li>
+                <li><a href="#contact">Número de contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="menu">
+            <h2>Cardápio de pizzas</h2>
+            <div class="item">
+                <span>Pizza Havaiana - R$ 25,00</span>
+                <button onclick="adicionarAoCarrinho('Pizza Havaiana', 25.00)">Adicionar ao Carrinho</button>
+            </div>
+            <div class="item">
+                <span>Pizza Portuguesa - R$ 30,00</span>
+                <button onclick="adicionarAoCarrinho('Pizza Portuguesa', 30.00)">Adicionar ao Carrinho</button>
+            </div>
+            <div class="item">
+                <span>Pizza Doce - R$ 28,00</span>
+                <button onclick="adicionarAoCarrinho('Pizza Doce', 28.00)">Adicionar ao Carrinho</button>
+            </div>
+            <div class="item">
+                <span>Pizza Laranja - R$ 22,00</span>
+                <button onclick="adicionarAoCarrinho('Pizza Laranja', 22.00)">Adicionar ao Carrinho</button>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>Sobre a Frederico Pizza</h2>
+            <p>A Fazber Intreteriment não se responsabiliza por: intoxicação alimentar, roubo, ossos quebrados, e morte.</p>
+        </section>
+
+        <section id="contact">
+            <p>Telefone: 4002-8922</p>
+            <p>Email: fishballcat69@gmail.com</p>
+        </section>
+
+        <section id="carrinho">
+            <h2>Carrinho de Compras</h2>
+            <ul id="lista-carrinho"></ul>
+            <p id="total">Total: R$ 0,00</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy;1985 Freddy Fazber - Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        let carrinho = [];
+        let total = 0;
+
+        function adicionarAoCarrinho(nome, preco) {
+            carrinho.push({ nome, preco });
+            total += preco;
+            atualizarCarrinho();
+        }
+
+        function atualizarCarrinho() {
+            const listaCarrinho = document.getElementById('lista-carrinho');
+            listaCarrinho.innerHTML = '';
+
+            carrinho.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = `${item.nome} - R$ ${item.preco.toFixed(2)}`;
+                listaCarrinho.appendChild(li);
+            });
+
+            document.getElementById('total').textContent = `Total: R$ ${total.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
